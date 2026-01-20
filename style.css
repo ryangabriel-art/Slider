@@ -1,0 +1,362 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background-color: #000;
+    color: #eee;
+    font-size: 12px;
+    overflow: hidden;
+}
+
+header {
+    width: 80%;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+    margin: auto;
+}
+
+header a {
+    color: #eee;
+    margin-right: 40px;
+    font-weight: 300;
+    font-size: 17px;
+}
+
+header a:hover {
+    text-decoration: underline;
+    animation: Line 0.5s linear 1 forwards;
+}
+
+header a.active {
+    text-decoration: underline;
+}
+
+header a.active:hover {
+    text-decoration: none;
+}
+
+@keyframes Line {
+    from {
+        width: 0;
+        opacity: 0;
+    } to {
+        width: 100%;
+        opacity: 1;
+    }
+}
+
+.conteiner {
+    height: 100%;
+    width: 100%;
+    margin-top: -50px;
+    overflow: hidden;
+}
+
+.conteiner .list .list-item {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+}
+
+.conteiner .list .list-item img {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    filter: brightness(50%);
+}
+
+.conteiner .list .list-item .content {
+   position: absolute;
+   top: 20%;
+   right: 10%;
+   padding-right: 30%;
+   width: 80%;
+   color: #eee;
+   text-shadow: 0 5px 10px #0004;
+}
+
+.conteiner .list .list-item .title {
+    font-size: 5em;
+    font-weight: 700;
+    line-height: 1.3em;
+}
+
+.conteiner .list .list-item .description {
+   font-size: 1.2em;
+}
+
+.conteiner .list .list-item .butt {
+    display: grid;
+    grid-template-columns: repeat(2, 130px);
+    grid-template-rows: 40px;
+    margin-top: 20px;
+    gap: 5px;
+}
+
+.conteiner .list .list-item .butt button {
+   border: none;
+   background-color: #eee;
+   letter-spacing: 2px;
+    font-weight: 500;
+    cursor: pointer;
+    text-transform: capitalize;
+}
+
+.conteiner .list .list-item .butt button:nth-child(2) {
+    background-color: transparent;
+    border: 2px solid #eee;
+    color: #eee;
+}
+
+.conteiner .list .list-item .butt button:nth-child(2):hover {
+    background-color: #eee;
+    color: #000;
+    transition: 0.7s;
+}
+
+.conteiner .list .list-item .butt button:nth-child(1):hover {
+    background-color: transparent;
+    border: 2px solid #eee;
+    color: #eee;
+    transition: 0.7s;
+}
+
+.conteiner .thumb {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    display: flex;
+    gap: 20px;
+}
+
+.conteiner .thumb .thumb-item {
+    width: 135px;
+    height: 200px;
+    position: relative;
+    z-index: 3;
+}
+
+.conteiner .thumb .thumb-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    filter: brightness(70%);
+}
+
+.conteiner .thumb .thumb-item img:hover {
+    animation: Animation 0.3s linear 1 forwards;
+}
+
+@keyframes Animation {
+    to {
+        width: 150px;
+        height: 220px;
+        margin-left: -10%;
+        filter: brightness(100%);
+    }
+}
+
+.conteiner .thumb .content {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+}
+
+.conteiner .arrows {
+    display: flex;
+    position: absolute;
+    bottom: 120px;
+    left: 145px;
+    width: 300px;
+    align-items: center;
+    gap: 10px;
+}
+
+.conteiner .arrows button {
+    border-radius: 10px;
+    border: none;
+    padding: 12px 17px;
+    background-color: #eee4;
+    color: #eee;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1.7em;
+}
+
+.conteiner .arrows button:hover {
+    background-color: #eee;
+    color: #000;
+    transition: 0.5s;
+}
+
+.conteiner.next .thumb {
+    animation: Nextthumb 0.5s linear 1 forwards;
+}
+
+@keyframes Nextthumb {
+    from {
+        transform: translateX(150px);
+    }
+}
+
+.conteiner.next .thumb .thumb-item:nth-last-child(1) {
+    animation: lastThumb 0.5s linear 1 forwards;
+}
+
+@keyframes lastThumb {
+    from {
+        width: 0;
+        opacity: 0;
+    }
+}
+
+.conteiner .list .list-item:nth-last-child(1) .content .title,
+.conteiner .list .list-item:nth-last-child(1) .content .description,
+.conteiner .list .list-item:nth-last-child(1) .content .butt {
+    transform: translateY(50px);
+    filter: blur(20px);
+    opacity: 0;
+    animation: showContent 0.5s 1s linear 1 forwards;
+}
+
+@keyframes showContent {
+    to {
+        transform: translateY(-50px);
+        filter: blur(0);
+        opacity: 1;
+    }
+}
+
+.conteiner .list .list-item:nth-last-child(1) .content .title {
+    animation-delay: 1.2s;
+}
+
+.conteiner .list .list-item:nth-last-child(1) .content .description {
+    animation-delay: 1.6s;
+}
+
+.conteiner .list .list-item:nth-last-child(1) .content .butt {
+    animation-delay: 2s;
+}
+
+.conteiner.next .list .list-item:nth-last-child(1) img {
+   width: 150px;
+   height: 220px;
+   position: absolute;
+   bottom: 50px;
+   left: 50%;
+   border-radius: 30px;
+   animation: showMainImage 0.5s linear 1 forwards;
+}
+
+@keyframes showMainImage {
+    to {
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: 0;
+    }
+}
+
+.conteiner.back .list .list-item:nth-child(1) img {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        animation: HideMainImage 0.5s linear 1 forwards;
+        z-index: 2;
+}
+
+@keyframes HideMainImage {
+    to {
+        width: 135px;
+        height: 200px;
+        border-radius: 10px;
+        left: 50%;
+        bottom: 50px;
+    }
+}
+
+@media (max-width: 1024px) {
+
+    .conteiner .list .list-item .content {
+        right: 5%;
+        padding-right: 10%;
+        width: 90%;
+    }
+
+    .conteiner .list .list-item .title {
+        font-size: 4em;
+    }
+
+    .conteiner .thumb {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .conteiner .arrows {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
+
+/* ===========================
+   CELULAR (até 600px)
+   =========================== */
+@media (max-width: 600px) {
+
+    body {
+        overflow-y: auto;
+    }
+
+    header {
+        justify-content: center;
+    }
+
+    header a {
+        font-size: 14px;
+        margin-right: 15px;
+    }
+
+    .conteiner .list .list-item .content {
+        top: 12%;
+        right: 5%;
+        padding-right: 0;
+        width: 90%;
+        text-align: center;
+    }
+
+    .conteiner .list .list-item .title {
+        font-size: 2.6em;
+    }
+
+    .conteiner .list .list-item .description {
+        font-size: 1em;
+    }
+
+    .conteiner .list .list-item .butt {
+        grid-template-columns: 1fr;
+        justify-items: center;
+    }
+
+    /* Oculta thumbs APENAS no celular */
+    .conteiner .thumb {
+        display: none;
+    }
+
+    .conteiner .arrows {
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
